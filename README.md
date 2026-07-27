@@ -1,108 +1,253 @@
-# MeetingMind — AI Meeting Summarizer
+# 🤖 AI Meeting Workspace
 
-A full-stack AI-powered meeting summarizer that turns raw transcripts into structured summaries with action items, key decisions, and follow-up questions.
+<p align="center">
 
-**Stack**: Next.js 16 + Tailwind CSS + Shadcn/ui + Anthropic SDK (Claude) + Supabase
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase)
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge&logo=google)
+![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
 
-## Features
+</p>
 
-- **Paste or upload** meeting transcripts (.txt, .md)
-- **AI-generated summaries** with structured sections: Summary, Key Decisions, Action Items, Follow-ups
-- **Real-time streaming** — see the summary generate token by token
-- **History sidebar** — past summaries saved in Supabase (optional)
-- **Export** — copy to clipboard or download as .md
-- **Sample transcripts** — try it instantly with built-in demo data
-- **Dark mode** UI
+<p align="center">
 
-## Setup
+AI-powered meeting workspace that transforms conversations into actionable insights using modern AI technologies.
 
-### 1. Install dependencies
+</p>
+
+---
+
+## 🌐 Live Demo
+
+
+**Repository:** https://github.com/melinadulajcode/ai-meeting-workspace
+
+---
+
+# ✨ Overview
+
+AI Meeting Workspace is a modern productivity platform designed to help teams organize meetings more efficiently.
+
+Using AI-powered summarization, transcript analysis, and intelligent action item extraction, the application converts meeting conversations into structured insights that are easy to review, search, and share.
+
+The project demonstrates modern full-stack application development with AI integration, scalable architecture, and a clean user experience.
+
+---
+
+# 🚀 Features
+
+✅ AI Meeting Summaries
+
+✅ Action Item Extraction
+
+✅ Key Decision Detection
+
+✅ Follow-up Recommendations
+
+✅ Real-time AI Streaming
+
+✅ Meeting History
+
+✅ Transcript Upload
+
+✅ Markdown Export
+
+✅ Searchable Workspace
+
+✅ Responsive Dashboard
+
+✅ Dark Mode
+
+✅ Secure Cloud Storage
+
+---
+
+# 🏗 Architecture
+
+```
+Meeting Transcript
+        │
+        ▼
+ AI Processing Layer
+        │
+        ▼
+ Intelligent Analysis
+        │
+        ▼
+ Summary Generation
+        │
+        ▼
+ Action Items
+        │
+        ▼
+ Meeting Workspace
+        │
+        ▼
+ Supabase Database
+```
+
+---
+
+# ⚙ Tech Stack
+
+## Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Shadcn/UI
+
+## Backend
+
+- Next.js API Routes
+- Server Actions
+
+## AI
+
+- Google Gemini
+- Prompt Engineering
+- AI SDK
+- Streaming Responses
+
+## Database
+
+- Supabase
+- PostgreSQL
+
+## Development
+
+- Git
+- GitHub
+- Vercel
+
+---
+
+# 📂 Project Structure
+
+```
+app/
+components/
+hooks/
+lib/
+pages/
+public/
+response_schemas/
+```
+
+---
+
+# 📸 Screenshots
+
+<img src="./docs/dashboard.png" width="100%"/>
+
+<img src="./docs/summary.png" width="100%"/>
+
+---
+
+# 🛠 Installation
+
+Clone the repository
 
 ```bash
-cd meeting-summarizer
+git clone https://github.com/melinadulajcode/ai-meeting-workspace.git
+```
+
+Move into the project
+
+```bash
+cd ai-meeting-workspace
+```
+
+Install dependencies
+
+```bash
 npm install
 ```
 
-### 2. Configure environment variables
+Configure your environment
 
-Edit `.env.local`:
-
-```env
-ANTHROPIC_API_KEY=your-anthropic-api-key
-
-# Optional — Supabase for saving history
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```bash
+cp .env.example .env.local
 ```
 
-### 3. (Optional) Set up Supabase
-
-Create a free project at [supabase.com](https://supabase.com), then run this SQL in the SQL Editor:
-
-```sql
-CREATE TABLE summaries (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  title TEXT NOT NULL,
-  transcript_preview TEXT,
-  summary_markdown TEXT NOT NULL,
-  action_items JSONB,
-  created_at TIMESTAMPTZ DEFAULT now()
-);
-
-ALTER TABLE summaries ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Allow anonymous read" ON summaries FOR SELECT USING (true);
-CREATE POLICY "Allow anonymous insert" ON summaries FOR INSERT WITH CHECK (true);
-```
-
-The app works without Supabase — you just won't have the history feature.
-
-### 4. Run the app
+Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open
 
-## API
-
-### POST /api/summarize
-
-Streams an AI-generated meeting summary.
-
-**Request body:**
-```json
-{ "transcript": "Sarah: Let's start the meeting..." }
+```
+http://localhost:3000
 ```
 
-**Response:** Server-Sent Events stream with chunks:
-```
-data: {"type": "chunk", "content": "## Summary\n"}
-data: {"type": "chunk", "content": "The team discussed..."}
-data: {"type": "done"}
-```
+---
 
-## Tech Stack
+# 🌟 Highlights
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS + Shadcn/ui |
-| AI | Anthropic SDK (Claude claude-opus-4-6) |
-| Database | Supabase (PostgreSQL) |
-| Deployment | Vercel (recommended) |
+- Modern AI-powered SaaS application
+- Real-time streaming responses
+- Clean and responsive UI
+- Modular architecture
+- Scalable codebase
+- Full-stack TypeScript
+- Production-ready structure
+- AI-assisted productivity workflows
 
-## Customization
+---
 
-- **System prompt**: Edit `lib/prompts.ts` to change summary format or style
-- **Sample transcripts**: Add your own in `lib/prompts.ts` → `SAMPLE_TRANSCRIPTS`
-- **Model**: Change `MODEL` in `lib/prompts.ts` (default: `claude-opus-4-6`)
-- **Theme**: Toggle dark/light in `app/layout.tsx` (remove `dark` class for light mode)
+# 🎯 Roadmap
 
-## Deploy to Vercel
+- [ ] Calendar integrations
+- [ ] Microsoft Teams support
+- [ ] Zoom integration
+- [ ] Google Meet integration
+- [ ] Speaker identification
+- [ ] AI search
+- [ ] Workspace collaboration
+- [ ] Voice recording
+- [ ] Mobile application
 
-1. Push to GitHub
-2. Import in [Vercel](https://vercel.com)
-3. Add environment variables in Vercel dashboard
-4. Deploy
+---
+
+# 💻 What This Project Demonstrates
+
+- AI Application Development
+- Full-Stack Engineering
+- Next.js App Router
+- React & TypeScript
+- AI Integration
+- Prompt Engineering
+- Streaming APIs
+- Supabase
+- PostgreSQL
+- Responsive Design
+- SaaS Architecture
+
+---
+
+# 👩‍💻 Author
+
+**Melina Dulaj**
+
+Full-Stack Software Engineer
+
+🌐 https://github.com/melinadulajcode
+
+💼 https://linkedin.com/in/melinadulaj
+
+---
+
+# ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub!
+
+---
+
+# 📄 License
+
+Licensed under the MIT License.
